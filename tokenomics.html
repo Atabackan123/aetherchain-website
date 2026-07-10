@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tokenomics - AetherChain | $AETHER Distribution & Utility</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-banner {
+            padding: 140px 24px 60px;
+            text-align: center;
+            background: radial-gradient(ellipse at center, rgba(168, 85, 247, 0.15) 0%, transparent 70%);
+        }
+        .page-banner h1 {
+            font-size: 3.5rem;
+            margin-bottom: 16px;
+        }
+        .page-banner .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .tokenomics-content {
+            padding: 0 24px 100px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .total-supply-card {
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.08), rgba(168, 85, 247, 0.08));
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 48px;
+            text-align: center;
+            margin-bottom: 64px;
+        }
+        .supply-number {
+            font-family: var(--font-heading);
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+        }
+        .supply-label {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-top: 8px;
+        }
+        .chart-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+            margin-bottom: 64px;
+        }
+        .pie-chart-container {
+            display: flex;
+            justify-content: center;
+        }
+        .pie-chart {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #00F0FF 0deg 108deg,
+                #A855F7 108deg 180deg,
+                #7C3AED 180deg 234deg,
+                #4C1D95 234deg 277deg,
+                #2563EB 277deg 306deg,
+                #1E1B4B 306deg 324deg,
+                #312E81 324deg 360deg
+            );
+            position: relative;
+            box-shadow: 0 0 40px rgba(0, 240, 255, 0.2);
+        }
+        .pie-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 140px;
+            height: 140px;
+            background: var(--bg-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-align: center;
+            color: var(--text-primary);
+        }
+        .legend {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+        }
+        .legend-color {
+            width: 14px;
+            height: 14px;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        .legend-percent {
+            margin-left: auto;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .utility-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 64px;
+        }
+        .utility-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.3s ease;
+        }
+        .utility-card:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 240, 255, 0.1);
+        }
+        .utility-icon {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+        .utility-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+        .utility-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        .vesting-table-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 64px;
+            overflow-x: auto;
+        }
+        .vesting-table-section h2 {
+            margin-bottom: 24px;
+            font-size: 1.8rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+        th {
+            text-align: left;
+            padding: 14px 16px;
+            color: var(--accent-cyan);
+            font-family: var(--font-heading);
+            font-weight: 600;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(37, 37, 54, 0.5);
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        .badge-cliff {
+            display: inline-block;
+            background: rgba(168, 85, 247, 0.2);
+            color: var(--accent-purple);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .badge-tge {
+            display: inline-block;
+            background: rgba(0, 240, 255, 0.2);
+            color: var(--accent-cyan);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        @media (max-width: 768px) {
+            .chart-section {
+                grid-template-columns: 1fr;
+            }
+            .page-banner h1 {
+                font-size: 2.5rem;
+            }
+            .supply-number {
+                font-size: 2.8rem;
+            }
+            .pie-chart {
+                width: 220px;
+                height: 220px;
+            }
+            .pie-center {
+                width: 110px;
+                height: 110px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2300F0FF'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/%3E%3C/svg%3E" alt="Logo" width="30" height="30">
+                Aether<span>Chain</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="whitepaper.html">Whitepaper</a></li>
+                <li><a href="tokenomics.html" class="active">Tokenomics</a></li>
+                <li><a href="roadmap.html">Roadmap</a></li>
+                <li><a href="team.html">Team</a></li>
+            </ul>
+            <a href="#" class="btn btn-primary">Buy $AETHER</a>
+            <button class="mobile-menu-btn" aria-label="Toggle Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+    </header>
+    <main>
+        <section class="page-banner">
+            <h1>$AETHER <span class="gradient-text">Tokenomics</span></h1>
+            <p class="subtitle">A transparent, sustainable economic model designed to align incentives across the AI, RWA, and DePIN ecosystem.</p>
+        </section>
+        <div class="tokenomics-content">
+            <div class="total-supply-card">
+                <span class="supply-number">1,000,000,000</span>
+                <span class="supply-label">Total Genesis Supply — Fixed, Non-Inflationary</span>
+            </div>
+            <div class="chart-section">
+                <div class="pie-chart-container">
+                    <div class="pie-chart">
+                        <div class="pie-center">$AETHER<br>Distribution</div>
+                    </div>
+                </div>
+                <div class="legend">
+                    <div class="legend-item"><span class="legend-color" style="background:#00F0FF;"></span>Community & Rewards<span class="legend-percent">30%</span></div>
+                    <div class="legend-item"><span class="legend-color" style="background:#A855F7;"></span>Ecosystem Fund<span class="legend-percent">20%</span></div>
+                    <div class="legend-item"><span class="legend-color" style="background:#7C3AED;"></span>Team & Advisors<span class="legend-percent">15%</span></div>
+                    <div class="legend-item"><span class="legend-color" style="background:#4C1D95;"></span>Private Sale<span class="legend-percent">12%</span></div>
+                    <div class="legend-item"><span class="legend-color" style="background:#2563EB;"></span>Public Sale (IDO)<span class="legend-percent">8%</span></div>
+                    <div class="legend-item"><span class="legend-color" style="background:#1E1B4B;"></span>Liquidity Provision<span class="legend-percent">5%</span></div>
+                    <div class="legend-item"><span class="legend-color" style="background:#312E81;"></span>DAO Treasury<span class="legend-percent">10%</span></div>
+                </div>
+            </div>
+            <h2 style="text-align:center; margin-bottom:32px; font-size:2rem;">$AETHER <span class="gradient-text">Utility</span></h2>
+            <div class="utility-grid">
+                <div class="utility-card">
+                    <div class="utility-icon">⛽</div>
+                    <h3>Network Gas</h3>
+                    <p>$AETHER is the native gas token for all transactions, smart contract executions, and AI agent operations on AetherChain L2.</p>
+                </div>
+                <div class="utility-card">
+                    <div class="utility-icon">🔒</div>
+                    <h3>Staking & Security</h3>
+                    <p>Node operators must stake $AETHER to participate in Proof-of-Data consensus, earning up to 18% APY in network rewards.</p>
+                </div>
+                <div class="utility-card">
+                    <div class="utility-icon">🗳️</div>
+                    <h3>Governance</h3>
+                    <p>Token holders shape the future—voting on protocol upgrades, fee structures, sensor type whitelists, and treasury grants.</p>
+                </div>
+                <div class="utility-card">
+                    <div class="utility-icon">🔥</div>
+                    <h3>Data Access & Burn</h3>
+                    <p>AI agents and enterprises burn $AETHER to access premium real-world data streams from the DePIN network, creating deflationary pressure.</p>
+                </div>
+            </div>
+            <div class="vesting-table-section">
+                <h2>Vesting <span class="gradient-text">Schedule</span></h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Allocation</th>
+                            <th>% of Supply</th>
+                            <th>TGE Unlock</th>
+                            <th>Cliff</th>
+                            <th>Vesting Period</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Community & Rewards</td>
+                            <td>30%</td>
+                            <td><span class="badge-tge">5% at TGE</span></td>
+                            <td>1 Month</td>
+                            <td>48 Months Linear</td>
+                        </tr>
+                        <tr>
+                            <td>Ecosystem Fund</td>
+                            <td>20%</td>
+                            <td><span class="badge-tge">2% at TGE</span></td>
+                            <td>3 Months</td>
+                            <td>36 Months Linear</td>
+                        </tr>
+                        <tr>
+                            <td>Team & Advisors</td>
+                            <td>15%</td>
+                            <td><span class="badge-cliff">0% (Locked)</span></td>
+                            <td>12 Months</td>
+                            <td>24 Months Linear</td>
+                        </tr>
+                        <tr>
+                            <td>Private Sale</td>
+                            <td>12%</td>
+                            <td><span class="badge-tge">10% at TGE</span></td>
+                            <td>1 Month</td>
+                            <td>12 Months Linear</td>
+                        </tr>
+                        <tr>
+                            <td>Public Sale (IDO)</td>
+                            <td>8%</td>
+                            <td><span class="badge-tge">25% at TGE</span></td>
+                            <td>—</td>
+                            <td>6 Months Linear</td>
+                        </tr>
+                        <tr>
+                            <td>Liquidity Provision</td>
+                            <td>5%</td>
+                            <td><span class="badge-tge">100% at TGE</span></td>
+                            <td>—</td>
+                            <td>Fully Unlocked</td>
+                        </tr>
+                        <tr>
+                            <td>DAO Treasury</td>
+                            <td>10%</td>
+                            <td><span class="badge-cliff">0% (Locked)</span></td>
+                            <td>6 Months</td>
+                            <td>Governance Vote</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div style="text-align: center;">
+                <a href="#" class="btn btn-primary" style="font-size: 1.1rem; padding: 16px 40px;">📊 Download Full Tokenomics Report</a>
+            </div>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="container footer-content">
+            <p>&copy; 2025 AetherChain. All rights reserved. Built for the decentralized future.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Twitter">🐦</a>
+                <a href="#" aria-label="Discord">💬</a>
+                <a href="#" aria-label="GitHub">📖</a>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
