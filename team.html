@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team - AetherChain | The Visionaries Behind the Data Economy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-banner {
+            padding: 140px 24px 60px;
+            text-align: center;
+            background: radial-gradient(ellipse at center, rgba(168, 85, 247, 0.15) 0%, transparent 70%);
+        }
+        .page-banner h1 {
+            font-size: 3.5rem;
+            margin-bottom: 16px;
+        }
+        .page-banner .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.15rem;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+        .team-content {
+            padding: 0 24px 100px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+            margin-bottom: 80px;
+        }
+        .team-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 36px 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .team-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .team-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-purple);
+            box-shadow: 0 20px 48px rgba(168, 85, 247, 0.15);
+        }
+        .team-card:hover::before {
+            opacity: 1;
+        }
+        .team-avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff;
+        }
+        .avatar-ceo { background: linear-gradient(135deg, #00F0FF, #0099CC); box-shadow: 0 8px 24px rgba(0, 240, 255, 0.35); }
+        .avatar-cto { background: linear-gradient(135deg, #A855F7, #7C3AED); box-shadow: 0 8px 24px rgba(168, 85, 247, 0.35); }
+        .avatar-coo { background: linear-gradient(135deg, #F59E0B, #D97706); box-shadow: 0 8px 24px rgba(245, 158, 11, 0.35); }
+        .avatar-ai { background: linear-gradient(135deg, #10B981, #059669); box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35); }
+        .avatar-depin { background: linear-gradient(135deg, #EF4444, #DC2626); box-shadow: 0 8px 24px rgba(239, 68, 68, 0.35); }
+        .avatar-rwa { background: linear-gradient(135deg, #6366F1, #4F46E5); box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35); }
+        .team-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 4px;
+        }
+        .team-role {
+            color: var(--accent-cyan);
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+        .team-bio {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .team-socials {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+        .team-socials a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+        .team-socials a:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            background: rgba(0, 240, 255, 0.1);
+        }
+        .contact-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 56px 48px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .contact-section h2 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        .contact-sub {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+        }
+        .form-group {
+            margin-bottom: 24px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: border-color 0.2s ease;
+            resize: vertical;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.1);
+        }
+        .form-group textarea {
+            min-height: 140px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+        @media (max-width: 768px) {
+            .page-banner h1 {
+                font-size: 2.5rem;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .contact-section {
+                padding: 36px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2300F0FF'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/%3E%3C/svg%3E" alt="Logo" width="30" height="30">
+                Aether<span>Chain</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="whitepaper.html">Whitepaper</a></li>
+                <li><a href="tokenomics.html">Tokenomics</a></li>
+                <li><a href="roadmap.html">Roadmap</a></li>
+                <li><a href="team.html" class="active">Team</a></li>
+            </ul>
+            <a href="#" class="btn btn-primary">Buy $AETHER</a>
+            <button class="mobile-menu-btn" aria-label="Toggle Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+    </header>
+    <main>
+        <section class="page-banner">
+            <h1>Meet the <span class="gradient-text">Visionaries</span></h1>
+            <p class="subtitle">A global team of AI researchers, DePIN pioneers, and Web3 veterans united to tokenize the world's data.</p>
+        </section>
+        <div class="team-content">
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar avatar-ceo">AK</div>
+                    <h3>Dr. Arash Kermani</h3>
+                    <span class="team-role">Co-Founder & CEO</span>
+                    <p class="team-bio">Former Head of AI at a Fortune 500 IoT company. PhD in Distributed Systems from MIT. 15+ years building sensor networks.</p>
+                    <div class="team-socials">
+                        <a href="#" title="Twitter">𝕏</a>
+                        <a href="#" title="LinkedIn">in</a>
+                        <a href="#" title="GitHub">⌨</a>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar avatar-cto">SL</div>
+                    <h3>Sarah Lim</h3>
+                    <span class="team-role">Co-Founder & CTO</span>
+                    <p class="team-bio">Core developer of three top-50 L1 blockchains. Inventor of the Proof-of-Data consensus. Previously at Consensys & Ethereum Foundation.</p>
+                    <div class="team-socials">
+                        <a href="#" title="Twitter">𝕏</a>
+                        <a href="#" title="LinkedIn">in</a>
+                        <a href="#" title="GitHub">⌨</a>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar avatar-coo">MR</div>
+                    <h3>Marcus Rodriguez</h3>
+                    <span class="team-role">COO</span>
+                    <p class="team-bio">Ex-McKinsey strategy consultant. Scaled a DePIN startup to 100K nodes. Expert in tokenomics design and regulatory compliance.</p>
+                    <div class="team-socials">
+                        <a href="#" title="Twitter">𝕏</a>
+                        <a href="#" title="LinkedIn">in</a>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar avatar-ai">YP</div>
+                    <h3>Dr. Yuki Park</h3>
+                    <span class="team-role">Head of AI Research</span>
+                    <p class="team-bio">Published 20+ papers on multi-agent reinforcement learning. Built AetherSense: the first swarm intelligence protocol for DePIN.</p>
+                    <div class="team-socials">
+                        <a href="#" title="Twitter">𝕏</a>
+                        <a href="#" title="LinkedIn">in</a>
+                        <a href="#" title="GitHub">⌨</a>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar avatar-depin">DB</div>
+                    <h3>David Becker</h3>
+                    <span class="team-role">Head of Hardware Partnerships</span>
+                    <p class="team-bio">Founded two IoT hardware startups acquired by Siemens and Bosch. Brings relationships with 50+ sensor manufacturers.</p>
+                    <div class="team-socials">
+                        <a href="#" title="Twitter">𝕏</a>
+                        <a href="#" title="LinkedIn">in</a>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar avatar-rwa">EN</div>
+                    <h3>Elena Novak</h3>
+                    <span class="team-role">Head of RWA Tokenization</span>
+                    <p class="team-bio">Former VP at Goldman Sachs Digital Assets. Structured over $2B in tokenized real-world assets. Yale Law & Stanford MBA.</p>
+                    <div class="team-socials">
+                        <a href="#" title="Twitter">𝕏</a>
+                        <a href="#" title="LinkedIn">in</a>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-section">
+                <h2>Get in <span class="gradient-text">Touch</span></h2>
+                <p class="contact-sub">Interested in partnerships, node operation, or investing? Drop us a message.</p>
+                <form action="#" method="POST">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="interest">I'm Interested In</label>
+                        <select id="interest" name="interest">
+                            <option value="">Select an option...</option>
+                            <option value="node">Running a Node</option>
+                            <option value="invest">Investment / VC</option>
+                            <option value="partnership">Enterprise Partnership</option>
+                            <option value="ai">AI Agent Development</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" placeholder="Tell us about your project or inquiry..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary submit-btn">✉️ Send Message</button>
+                </form>
+            </div>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="container footer-content">
+            <p>&copy; 2025 AetherChain. All rights reserved. Built for the decentralized future.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Twitter">🐦</a>
+                <a href="#" aria-label="Discord">💬</a>
+                <a href="#" aria-label="GitHub">📖</a>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
