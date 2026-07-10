@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roadmap - AetherChain | From Genesis to AI Singularity</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-banner {
+            padding: 140px 24px 60px;
+            text-align: center;
+            background: radial-gradient(ellipse at center, rgba(168, 85, 247, 0.15) 0%, transparent 70%);
+        }
+        .page-banner h1 {
+            font-size: 3.5rem;
+            margin-bottom: 16px;
+        }
+        .page-banner .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .roadmap-content {
+            padding: 0 24px 100px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 18px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--accent-cyan), var(--accent-purple), var(--accent-cyan));
+            border-radius: 3px;
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 56px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 32px;
+            transition: all 0.3s ease;
+        }
+        .timeline-item:hover {
+            border-color: var(--accent-purple);
+            box-shadow: 0 16px 48px rgba(168, 85, 247, 0.12);
+            transform: translateX(6px);
+        }
+        .timeline-dot {
+            position: absolute;
+            left: -52px;
+            top: 36px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--bg-primary);
+            border: 3px solid var(--accent-cyan);
+            z-index: 10;
+            box-shadow: 0 0 16px rgba(0, 240, 255, 0.5);
+        }
+        .timeline-item:nth-child(even) .timeline-dot {
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 16px rgba(168, 85, 247, 0.5);
+        }
+        .phase-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+        .phase-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            color: #0A0A0F;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        .phase-date {
+            color: var(--accent-cyan);
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .timeline-item h2 {
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+        }
+        .timeline-item p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+        .milestone-list {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .milestone-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        .milestone-icon {
+            color: var(--accent-cyan);
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .milestone-done {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+        @media (max-width: 768px) {
+            .page-banner h1 {
+                font-size: 2.5rem;
+            }
+            .timeline {
+                padding-left: 30px;
+            }
+            .timeline::before {
+                left: 12px;
+            }
+            .timeline-dot {
+                left: -43px;
+                width: 14px;
+                height: 14px;
+            }
+            .timeline-item {
+                padding: 24px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2300F0FF'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/%3E%3C/svg%3E" alt="Logo" width="30" height="30">
+                Aether<span>Chain</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="whitepaper.html">Whitepaper</a></li>
+                <li><a href="tokenomics.html">Tokenomics</a></li>
+                <li><a href="roadmap.html" class="active">Roadmap</a></li>
+                <li><a href="team.html">Team</a></li>
+            </ul>
+            <a href="#" class="btn btn-primary">Buy $AETHER</a>
+            <button class="mobile-menu-btn" aria-label="Toggle Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+    </header>
+    <main>
+        <section class="page-banner">
+            <h1>Development <span class="gradient-text">Roadmap</span></h1>
+            <p class="subtitle">Four strategic phases guiding AetherChain from testnet genesis to full AI-driven data autonomy.</p>
+        </section>
+        <div class="roadmap-content">
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="phase-header">
+                        <span class="phase-badge">Phase 1</span>
+                        <span class="phase-date">Q3 2025 — Completed</span>
+                    </div>
+                    <h2>⛓️ Genesis</h2>
+                    <p>Laying the foundation. Launching the core infrastructure and onboarding the first wave of node operators to bootstrap the DePIN network.</p>
+                    <ul class="milestone-list">
+                        <li><span class="milestone-icon">✓</span> <span class="milestone-done">AetherChain L2 Testnet deployed on Arbitrum Orbit</span></li>
+                        <li><span class="milestone-icon">✓</span> <span class="milestone-done">Proof-of-Data (PoD) consensus mechanism audit</span></li>
+                        <li><span class="milestone-icon">✓</span> <span class="milestone-done">1,000+ genesis node operator whitelist</span></li>
+                        <li><span class="milestone-icon">✓</span> <span class="milestone-done">Community building & ambassador program launch</span></li>
+                    </ul>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="phase-header">
+                        <span class="phase-badge">Phase 2</span>
+                        <span class="phase-date">Q4 2025 — In Progress</span>
+                    </div>
+                    <h2>🌱 Growth</h2>
+                    <p>Mainnet launch and token generation event. Activating the RWA marketplace and onboarding enterprise data consumers.</p>
+                    <ul class="milestone-list">
+                        <li><span class="milestone-icon">⟳</span> AetherChain Mainnet public launch</li>
+                        <li><span class="milestone-icon">⟳</span> $AETHER TGE & centralized exchange listings</li>
+                        <li><span class="milestone-icon">○</span> RWA Data NFT Marketplace v1.0</li>
+                        <li><span class="milestone-icon">○</span> AetherSense AI Agent SDK (alpha release)</li>
+                        <li><span class="milestone-icon">○</span> Integration with Chainlink CCIP for cross-chain data</li>
+                    </ul>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="phase-header">
+                        <span class="phase-badge">Phase 3</span>
+                        <span class="phase-date">Q2 2026 — Planned</span>
+                    </div>
+                    <h2>🚀 Expansion</h2>
+                    <p>Full AI agent autonomy. Enabling swarm intelligence where agents negotiate, trade data, and execute complex multi-step strategies.</p>
+                    <ul class="milestone-list">
+                        <li><span class="milestone-icon">○</span> AetherSense AI Agent Marketplace (agents as NFTs)</li>
+                        <li><span class="milestone-icon">○</span> Decentralized governance (DAO) transition</li>
+                        <li><span class="milestone-icon">○</span> Enterprise SDK for insurance, logistics & ESG verticals</li>
+                        <li><span class="milestone-icon">○</span> 50,000+ active nodes globally</li>
+                        <li><span class="milestone-icon">○</span> Mobile app for node operators (iOS & Android)</li>
+                    </ul>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="phase-header">
+                        <span class="phase-badge">Phase 4</span>
+                        <span class="phase-date">Q4 2026 — Vision</span>
+                    </div>
+                    <h2>🌐 Singularity</h2>
+                    <p>A fully autonomous data economy. AI agents independently deploy sensors, negotiate data rights, and optimize global physical infrastructure.</p>
+                    <ul class="milestone-list">
+                        <li><span class="milestone-icon">○</span> AI-to-AI negotiation protocols (Agent-to-Agent Commerce)</li>
+                        <li><span class="milestone-icon">○</span> Integration with physical robotics & drone swarms</li>
+                        <li><span class="milestone-icon">○</span> 1,000,000+ nodes forming the planetary data mesh</li>
+                        <li><span class="milestone-icon">○</span> Zero-knowledge proofs for privacy-preserving data sales</li>
+                        <li><span class="milestone-icon">○</span> AetherChain becomes the standard for on-chain RWA data</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 32px;">
+                <a href="#" class="btn btn-primary" style="font-size: 1.1rem; padding: 16px 40px;">📅 Download Detailed Roadmap PDF</a>
+            </div>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="container footer-content">
+            <p>&copy; 2025 AetherChain. All rights reserved. Built for the decentralized future.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Twitter">🐦</a>
+                <a href="#" aria-label="Discord">💬</a>
+                <a href="#" aria-label="GitHub">📖</a>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
