@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whitepaper - AetherChain | AI × RWA × DePIN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-banner {
+            padding: 140px 24px 80px;
+            text-align: center;
+            background: radial-gradient(ellipse at center, rgba(168, 85, 247, 0.15) 0%, transparent 70%);
+        }
+        .page-banner h1 {
+            font-size: 3.5rem;
+            margin-bottom: 16px;
+        }
+        .page-banner .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.15rem;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+        .whitepaper-content {
+            padding: 0 24px 100px;
+        }
+        .wp-section {
+            max-width: 850px;
+            margin: 0 auto 64px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 48px;
+        }
+        .wp-section h2 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+        .wp-section h3 {
+            font-size: 1.3rem;
+            color: var(--accent-cyan);
+            margin: 32px 0 12px;
+        }
+        .wp-section p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+        .wp-section ul {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 20px;
+        }
+        .wp-section ul li {
+            color: var(--text-secondary);
+            padding: 8px 0 8px 28px;
+            position: relative;
+            font-size: 1.02rem;
+        }
+        .wp-section ul li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: var(--accent-purple);
+            font-weight: bold;
+        }
+        .architecture-diagram {
+            background: var(--bg-secondary);
+            border: 1px dashed var(--accent-cyan);
+            border-radius: 12px;
+            padding: 32px;
+            text-align: center;
+            margin: 32px 0;
+            font-family: var(--font-heading);
+        }
+        .arch-layer {
+            display: inline-block;
+            padding: 16px 32px;
+            margin: 6px;
+            border-radius: 8px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        .arch-layer.top {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+        .arch-layer.middle {
+            border-color: var(--accent-purple);
+            color: var(--accent-purple);
+        }
+        .arch-arrow {
+            display: block;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            margin: 4px 0;
+        }
+        @media (max-width: 768px) {
+            .page-banner h1 {
+                font-size: 2.5rem;
+            }
+            .wp-section {
+                padding: 28px 20px;
+            }
+            .arch-layer {
+                display: block;
+                margin: 8px auto;
+                max-width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2300F0FF'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/%3E%3C/svg%3E" alt="Logo" width="30" height="30">
+                Aether<span>Chain</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="whitepaper.html" class="active">Whitepaper</a></li>
+                <li><a href="tokenomics.html">Tokenomics</a></li>
+                <li><a href="roadmap.html">Roadmap</a></li>
+                <li><a href="team.html">Team</a></li>
+            </ul>
+            <a href="#" class="btn btn-primary">Buy $AETHER</a>
+            <button class="mobile-menu-btn" aria-label="Toggle Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+    </header>
+    <main>
+        <section class="page-banner">
+            <h1>AetherChain <span class="gradient-text">Whitepaper</span></h1>
+            <p class="subtitle">Version 1.2 — June 2025. A technical deep-dive into the first autonomous data economy powered by AI agents.</p>
+        </section>
+        <div class="whitepaper-content">
+            <article class="wp-section">
+                <h2>1. Abstract</h2>
+                <p>The modern data economy is fractured. IoT devices generate petabytes of valuable real-world data, yet siloed infrastructure prevents it from being monetized efficiently. Simultaneously, the rise of autonomous AI agents demands trusted, verifiable data streams to execute on-chain decisions.</p>
+                <p><strong>AetherChain</strong> introduces a decentralized Layer-2 protocol that unifies three breakthrough technologies: a <strong>DePIN</strong> (Decentralized Physical Infrastructure Network) for data collection, <strong>RWA</strong> (Real-World Asset) tokenization for data monetization, and autonomous <strong>AI Agents</strong> for real-time optimization. The result is a self-sustaining, trustless data economy where physical sensors earn yield and AI agents trade data autonomously.</p>
+            </article>
+            <article class="wp-section">
+                <h2>2. The Problem</h2>
+                <h3>2.1 The Data Silo Crisis</h3>
+                <p>Over 75 billion IoT devices are projected to be online by 2030. Yet, the data they generate remains trapped in centralized clouds (AWS, Azure), controlled by intermediaries who extract unfair value. Device operators—farmers, drivers, homeowners—receive zero compensation for the data that powers billion-dollar AI models.</p>
+                <h3>2.2 The Oracle & AI Trust Gap</h3>
+                <p>Current blockchain oracles (e.g., Chainlink) rely on a limited set of trusted nodes. This model is not scalable for the trillions of micro-data-points generated by a global sensor network. Moreover, AI agents executing financial transactions need sub-second, cryptographically proven data—not aggregated feeds.</p>
+            </article>
+            <article class="wp-section">
+                <h2>3. The AetherChain Solution</h2>
+                <p>AetherChain is a sovereign Layer-2 rollup on Ethereum (utilizing Arbitrum Nitro) that introduces a novel consensus mechanism: <strong>Proof-of-Data (PoD)</strong>. This mechanism cryptographically verifies that data was generated by a physical device at a specific time and location without relying on a centralized oracle.</p>
+                <h3>3.1 Three Integrated Layers</h3>
+                <div class="architecture-diagram">
+                    <span class="arch-layer top">🤖 AI Agent Layer — AetherSense Protocol</span>
+                    <span class="arch-arrow">↕</span>
+                    <span class="arch-layer middle">🏢 RWA Marketplace — Data NFTs & On-Chain Settlement</span>
+                    <span class="arch-arrow">↕</span>
+                    <span class="arch-layer bottom">📡 DePIN Layer — Global IoT Nodes & Edge Computing</span>
+                </div>
+                <ul>
+                    <li><strong>DePIN Layer:</strong> A global mesh of user-deployed sensors (weather stations, GPS loggers, energy monitors) that earn $AETHER for submitting validated data.</li>
+                    <li><strong>RWA Marketplace:</strong> Smart contracts that tokenize raw data streams into fractionalized Data NFTs, instantly tradable by enterprises for insurance, logistics, or ESG compliance.</li>
+                    <li><strong>AI Agent Layer:</strong> The AetherSense protocol allows autonomous AI agents to subscribe to data streams, pay micro-fees in $AETHER, and trigger smart contract executions without human intervention.</li>
+                </ul>
+            </article>
+            <article class="wp-section">
+                <h2>4. The $AETHER Token</h2>
+                <p>$AETHER is the native utility and gas token of the AetherChain network. It aligns incentives among three participant groups:</p>
+                <ul>
+                    <li><strong>Node Operators</strong> stake $AETHER to join the network and earn inflationary rewards for submitting verifiable data.</li>
+                    <li><strong>AI Agents</strong> burn $AETHER to consume data streams and execute transactions via the AetherSense API.</li>
+                    <li><strong>Governance:</strong> Token holders vote on protocol upgrades, sensor type whitelisting, and treasury allocations.</li>
+                </ul>
+                <p><em>For a detailed breakdown, see the <a href="tokenomics.html" style="color: var(--accent-cyan);">Tokenomics page</a>.</em></p>
+            </article>
+            <div style="text-align: center; margin-top: 32px;">
+                <a href="#" class="btn btn-primary" style="font-size: 1.1rem; padding: 16px 40px;">📄 Download Full PDF Whitepaper</a>
+            </div>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="container footer-content">
+            <p>&copy; 2025 AetherChain. All rights reserved. Built for the decentralized future.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Twitter">🐦</a>
+                <a href="#" aria-label="Discord">💬</a>
+                <a href="#" aria-label="GitHub">📖</a>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
